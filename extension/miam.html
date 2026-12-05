@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miam</title>
+  <link rel="icon" href="icons/miam-32.png" type="image/png">
+  <link rel="stylesheet" href="miam.css">
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <span class="brand">miam<span>.</span></span>
+      <span class="location" id="location">Adresse à renseigner</span>
+    </header>
+
+    <div class="top">
+      <section class="intro" aria-labelledby="titre">
+        <h1 id="titre">Tes courses<br>anti-gaspi<span>.</span></h1>
+        <p>Compare les prix et prépare tes paniers avec ton agent IA.</p>
+      </section>
+
+      <section class="connection" aria-labelledby="connexion">
+        <h2 id="connexion">Connexion à l’agent IA</h2>
+        <p id="status" class="status" data-state="waiting" role="status">Vérification de la connexion…</p>
+        <p id="help" class="help">Miam fonctionne en arrière-plan tant que Chrome est ouvert.</p>
+        <form id="pairing" hidden>
+          <label for="token">Code d’association</label>
+          <div class="controls">
+            <input id="token" type="password" required pattern="[a-f0-9]{64}" autocomplete="off" spellcheck="false" aria-describedby="help">
+            <button type="submit">Associer</button>
+          </div>
+        </form>
+        <button id="disconnect" type="button" class="secondary" hidden>Dissocier</button>
+      </section>
+    </div>
+
+    <section class="address" aria-labelledby="livraison">
+      <h2 id="livraison">Adresse de livraison</h2>
+      <form id="address-form" autocomplete="on">
+        <div class="address-fields">
+          <label>Rue et numéro
+            <input id="street" name="rue" autocomplete="shipping address-line1" maxlength="120" required>
+          </label>
+          <label>Code postal
+            <input id="postcode" name="codePostal" autocomplete="shipping postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required>
+          </label>
+          <label>Ville
+            <input id="city" name="ville" autocomplete="shipping address-level2" maxlength="100" required>
+          </label>
+        </div>
+        <div class="address-actions">
+          <button type="submit">Enregistrer l’adresse</button>
+          <button id="forget-address" type="button" class="secondary" hidden>Effacer l’adresse</button>
+          <p id="address-status" role="status">Livraison en France. L’adresse est mémorisée dans ce profil Chrome.</p>
+        </div>
+      </form>
+    </section>
+
+    <section class="shopping" aria-labelledby="paniers">
+      <h2 id="paniers">Tes paniers</h2>
+      <div class="shops">
+        <a class="shop" href="https://willyantigaspi.fr/cart" target="_blank" rel="noopener">
+          <span class="shop-mark willy" aria-hidden="true">W</span>
+          <span>Willy anti-gaspi</span><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="shop" href="https://lafourche.fr/cart" target="_blank" rel="noopener">
+          <span class="shop-mark fourche" aria-hidden="true">L</span>
+          <span>La Fourche</span><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="shop" href="https://www.myamericanshop.com/cart" target="_blank" rel="noopener">
+          <span class="shop-mark mas" aria-hidden="true">M</span>
+          <span>My American Shop</span><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="shop" href="https://lessaisons.shop/cart" target="_blank" rel="noopener">
+          <span class="shop-mark saisons" aria-hidden="true">S</span>
+          <span>Les Saisons</span><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="shop" href="https://rogerdelille.com/panier?action=show" target="_blank" rel="noopener">
+          <span class="shop-mark roger" aria-hidden="true">R</span>
+          <span>Roger de Lille</span><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="shop" href="https://www.officialveganshop.com/panier?action=show" target="_blank" rel="noopener">
+          <span class="shop-mark vegan" aria-hidden="true">V</span>
+          <span>Official Vegan Shop</span><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="shop" href="https://candydouceur.fr/cart" target="_blank" rel="noopener">
+          <span class="shop-mark candy" aria-hidden="true">C</span>
+          <span>Candy Douceur</span><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="miam.js"></script>
+</body>
+</html>
