@@ -18,26 +18,49 @@ Utilise Node.js 20 ou plus récent et Chrome ou Chromium 116 ou plus récent sur
 
 2. Ouvre `chrome://extensions`, active le **Mode développeur**, clique sur **Charger l’extension non empaquetée** et sélectionne le sous-dossier `extension`. Tu peux aussi télécharger et décompresser le ZIP de la [dernière version](https://github.com/pi-infected/miam/releases/latest), puis sélectionner le dossier qui contient directement `manifest.json`.
 3. Clique sur l’icône Miam dans le menu des extensions et colle le code dans la page Miam. Renseigne ton adresse de livraison dans la même page. Après l’association et l’enregistrement de l’adresse, tu peux fermer la page. Miam fonctionne en arrière-plan tant que Chrome est ouvert. Pour utiliser un compte Willy, connecte-toi sur la boutique dans ce même profil Chrome.
-4. Dans le dossier Miam, enregistre le serveur dans Codex, puis démarre une nouvelle session Codex.
 
-   ```sh
-   codex mcp add miam -- "$(command -v node)" "$PWD/miam.mjs"
-   ```
+## Connecter un agent IA
 
-   Pour un autre client MCP, configure un serveur **stdio** avec le chemin vers Node comme commande et le chemin absolu de `miam.mjs` comme argument. Une session MCP à la fois peut utiliser le port local `32147`. La page Miam affiche **Agent connecté** quand le serveur est prêt.
+Dans ton client MCP, ajoute un serveur local nommé `miam` avec le transport **stdio**, le chemin absolu de Node.js comme commande et celui de `miam.mjs` comme unique argument. Dans le terminal, `command -v node` (macOS et Linux) ou `(Get-Command node).Source` (PowerShell) donne le chemin de Node.
 
-   Exemple de configuration pour un client qui utilise `mcpServers`.
+Une seule instance du serveur Miam peut utiliser le port local `32147`. Quitte le client qui l’utilise avant de passer à un autre. Quand la page de l’extension affiche **Agent connecté**, demande à ton agent d’appeler `lister_boutiques` pour vérifier la connexion.
 
-   ```json
-   {
-     "mcpServers": {
-       "miam": {
-         "command": "/chemin/vers/node",
-         "args": ["/chemin/vers/miam/miam.mjs"]
-       }
-     }
-   }
-   ```
+### Claude Desktop
+
+Ouvre **Paramètres → Développeur → Modifier la configuration** pour ouvrir `claude_desktop_config.json`. Ajoute la clé `miam` à `mcpServers` en utilisant cet exemple et en conservant les autres serveurs. [Guide MCP pour Claude Desktop](https://modelcontextprotocol.io/docs/develop/connect-local-servers)
+
+```json
+{
+  "mcpServers": {
+    "miam": {
+      "command": "/chemin/vers/node",
+      "args": ["/chemin/vers/miam/miam.mjs"]
+    }
+  }
+}
+```
+
+Sous Windows, double les antislashs dans les chemins JSON, comme dans `"C:\\Program Files\\nodejs\\node.exe"`. Quitte complètement Claude Desktop, relance-le et vérifie que Miam apparaît dans les connecteurs de la zone de saisie.
+
+### Claude Code
+
+Depuis le dossier Miam, dans un shell macOS ou Linux, enregistre le serveur pour ton compte utilisateur. Démarre Claude Code et vérifie la connexion avec `/mcp`. Sous Windows, remplace les deux expressions de chemin de la commande par les chemins absolus entre guillemets. [Guide MCP de Claude Code](https://code.claude.com/docs/en/mcp)
+
+```sh
+claude mcp add --transport stdio --scope user miam -- "$(command -v node)" "$PWD/miam.mjs"
+```
+
+### Codex
+
+Depuis le dossier Miam, enregistre le serveur avec cette commande dans un shell macOS ou Linux, puis démarre une nouvelle session.
+
+```sh
+codex mcp add miam -- "$(command -v node)" "$PWD/miam.mjs"
+```
+
+### Autres clients MCP
+
+Si le client accepte une configuration avec `mcpServers`, reprends l’exemple JSON de Claude Desktop. S’il propose une interface de configuration, renseigne le transport `stdio`, la commande et l’argument décrits ci-dessus. Il doit pouvoir lancer un processus local sur la machine où tourne Chrome.
 
 ## Demander un panier
 
